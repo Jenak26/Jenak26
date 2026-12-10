@@ -229,7 +229,7 @@
           <span style="font-size: 8px; color: #ffb700; border: 1px solid #ffb700; padding: 1px 4px; border-radius: 3px; font-weight: bold;">VERIFIED</span>
         </div>
         <p style="font-size: 11px; color: #8b949e; line-height: 1.5; height: 110px; margin: 0 0 10px 0;">
-          From-scratch <b>Raft consensus</b> in Go backing a linearizable key-value store — verified under seeded, Jepsen-style fault injection with a hand-written linearizability checker.
+          From-scratch <b>Raft consensus</b> in Go backing a linearizable key-value store, verified under seeded, Jepsen-style fault injection with a hand-written linearizability checker.
         </p>
         <a href="https://github.com/Jenak26/raftkv" style="color: #ff4d4d; text-decoration: none; font-size: 12px; font-weight: bold;">View Subsystem →</a>
       </td>
