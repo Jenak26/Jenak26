@@ -345,7 +345,7 @@ def vol():
 def rattle():
     c = Card("rattle-ready", W, 500, "rattle-ready: a terminal checks the memchr crate and reports 16 blockers.", bg=STONE)
     c.text(48, 118, "rattle-ready", 64, "B", INK, maxw=420)
-    for i, l in enumerate(["Checks whether a Rust project", "is ready for Rattle, Anthropic's", "verified language. Paste a", "repo and it runs in your", "browser as WebAssembly."]):
+    for i, l in enumerate(["Checks whether a Rust project", "is ready for Rattle, Anthropic's", "verified language, and lists", "what has to change first."]):
         c.text(48, 172 + i * 38, l, 28, "T", INK, maxw=430)
     x, T = 500, 13
     c.add(f'<rect x="{x}" y="44" width="680" height="412" rx="14" fill="{INK}"/>')
@@ -383,7 +383,7 @@ def small():
         pill(f"btn-live-{side}", "Live demo", 294, side)
         pill(f"btn-code-wide-{side}", "Code", 600, side)
         pill(f"btn-live-wide-{side}", "Live demo", 600, side)
-    pill("btn-browser", "Try it in your browser", 600, "right")
+    pill("btn-code-full", "Code", W, None)
     pill("link-website", "janakkabra.in", 294, "left", YELLOW, INK)
     pill("link-linkedin", "LinkedIn", 294, "left")
     pill("link-x", "X", 294, "right")

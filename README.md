@@ -13,7 +13,7 @@
 <a href="https://github.com/Jenak26/event-driven-backtester"><img src="assets/backtester.svg" width="50%" alt="Event-Driven Backtester: a Python engine that cannot see the next bar" align="top"></a><a href="https://github.com/Jenak26/vol-surface-engine"><img src="assets/vol-surface.svg" width="50%" alt="Volatility Surface Engine: options pricing with a Heston solver" align="top"></a>
 <a href="https://github.com/Jenak26/event-driven-backtester"><img src="assets/btn-code-wide-left.svg" width="50%" alt="Event-Driven Backtester code" align="top"></a><a href="https://github.com/Jenak26/vol-surface-engine"><img src="assets/btn-code-right.svg" width="25%" alt="Volatility Surface Engine code" align="top"></a><a href="https://huggingface.co/spaces/Jenak26/vol-surface-engine"><img src="assets/btn-live-right.svg" width="25%" alt="Volatility Surface Engine live demo" align="top"></a>
 <a href="https://github.com/Jenak26/rattle-ready"><img src="assets/rattle-ready.svg" width="100%" alt="rattle-ready: checks whether a Rust project is ready for Rattle" align="top"></a>
-<a href="https://github.com/Jenak26/rattle-ready"><img src="assets/btn-code-wide-left.svg" width="50%" alt="rattle-ready code" align="top"></a><a href="https://jenak26.github.io/rattle-ready/"><img src="assets/btn-browser.svg" width="50%" alt="Try rattle-ready in your browser" align="top"></a>
+<a href="https://github.com/Jenak26/rattle-ready"><img src="assets/btn-code-full.svg" width="100%" alt="rattle-ready code" align="top"></a>
 </p>
 
 ### More
