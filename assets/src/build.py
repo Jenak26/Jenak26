@@ -18,7 +18,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 HERE = Path(__file__).parent
 OUT = HERE.parent
-PAPER, INK, ORANGE, MUTED = "#f2f0e9", "#252720", "#ed5029", "#a9aa9f"
+PAPER, INK, BLUE, MUTED = "#f2f0e9", "#252720", "#5c70e2", "#a9aa9f"
 YELLOW, FOREST, PERI, STONE = "#f4b92e", "#17493a", "#b7c3ff", "#dbd8cb"
 W, GAP, R = 1224, 12, 26
 
@@ -121,7 +121,7 @@ def arrow(x, y, s, color):
 
 def banner():
     T = 11
-    c = Card("banner", W, 452, "Janak Kabra. I build systems, then try to break them. Third-year CS at VIT Vellore.", bg=ORANGE)
+    c = Card("banner", W, 452, "Janak Kabra. I build systems, then try to break them. Third-year CS at VIT Vellore.", bg=PAPER)
     name = "Janak Kabra"
     size = 1088 / width("B", name, 1)
     b, upem = shape("B", name)
@@ -133,7 +133,7 @@ def banner():
     for i, (g, p) in enumerate(zip(b.glyph_infos, b.glyph_positions)):
         pen = SVGPathPen(gs, ntos=lambda v: f"{v:.0f}")
         gs[order[g.codepoint]].draw(pen)
-        path = f'<path transform="translate({x:.1f} {base}) scale({k:.4f} {-k:.4f})" d="{pen.getCommands()}" fill="{PAPER}"/>'
+        path = f'<path transform="translate({x:.1f} {base}) scale({k:.4f} {-k:.4f})" d="{pen.getCommands()}" fill="{INK}"/>'
         if i in hits:
             t, dx, dy, deg = hits[i]
             rest = "transform:translate(0,0) rotate(0)"
@@ -177,7 +177,7 @@ def raft():
         for j in range(5):
             if j != L:
                 dn = down.get(j, (99, 99))
-                dot(L, j, [t for t in starts if not dn[0] - .5 <= t < dn[1]], ORANGE, .5)
+                dot(L, j, [t for t in starts if not dn[0] - .5 <= t < dn[1]], PERI, .5)
                 if j in (1, 3, 4):  # vote request out, vote back
                     t0 = 5.2 if L == 2 else 13.2
                     dot(L, j, [t0], YELLOW, .32)
@@ -186,7 +186,7 @@ def raft():
         x, y = round(x), round(y)
         c.add(f'<circle cx="{x}" cy="{y}" r="47" fill="{PAPER}"/>')
         if i in lead:
-            c.add(f'<circle class="{c.show(lead[i], T)}" cx="{x}" cy="{y}" r="54" fill="{ORANGE}" opacity="{int(i == 0)}"/>')
+            c.add(f'<circle class="{c.show(lead[i], T)}" cx="{x}" cy="{y}" r="54" fill="{PERI}" opacity="{int(i == 0)}"/>')
         c.text(x, y + 11, f"n{i + 1}", 32, "B", INK, anchor="middle")
         if i in lead:
             cand = (5, 6) if i == 2 else (13, 14)
@@ -200,8 +200,8 @@ def raft():
     c.text(X, 152, "A key-value store on Raft, written from the", 28)
     c.text(X, 188, "paper in Go. I crash it on purpose, then check", 28)
     c.text(X, 224, "that every client still saw one correct history.", 28)
-    for s, spans, col in (("n1 leads", [(0, 4), (14, T)], ORANGE), ("n1 crashed, electing", [(4, 6)], YELLOW),
-                          ("n3 leads", [(6, 12)], ORANGE), ("n3 crashed, electing", [(12, 14)], YELLOW)):
+    for s, spans, col in (("n1 leads", [(0, 4), (14, T)], PERI), ("n1 crashed, electing", [(4, 6)], YELLOW),
+                          ("n3 leads", [(6, 12)], PERI), ("n3 crashed, electing", [(12, 14)], YELLOW)):
         c.add(f'<g class="{c.show(spans, T, .01)}" opacity="{int(s == "n1 leads")}"><circle cx="{X + 9}" cy="282" r="9" fill="{col}"/>')
         c.text(X + 30, 291, s, 25, "M", col)
         c.add("</g>")
@@ -242,7 +242,7 @@ def vault():
             if ch != " ":
                 c.text(f"{mx:.1f}", y + 54, ch, 44, "M", PAPER, f'class2="" ', anchor="middle")
                 c.body[-1] = c.body[-1].replace('class="M"', f'class="M {plain} d{i}"').replace('class2=""', "")
-            for cls, col in ((one, ORANGE), (two, PERI)):
+            for cls, col in ((one, PAPER), (two, PERI)):
                 c.add(f'<g class="{cls} d{i}" opacity="0"><rect x="{x:.1f}" y="{y}" width="60" height="78" rx="8" fill="{col}"/>')
                 c.text(f"{mx:.1f}", y + 54, rnd.choice("0123456789abcdef"), 44, "M", INK, anchor="middle")
                 c.add("</g>")
@@ -287,7 +287,7 @@ def algo():
         hot = [(t0 + s * st, t0 + (s + 1) * st - .06) for s, w in enumerate(swaps) if w[0] == b]
         c.add(f'<g class="{g}"><rect x="{x}" y="{338 - h}" width="{bw}" height="{h}" rx="6" fill="{INK}"/>')
         if hot:
-            c.add(f'<rect class="{c.show(hot, T, .05)}" x="{x}" y="{338 - h}" width="{bw}" height="{h}" rx="6" fill="{ORANGE}" opacity="0"/>')
+            c.add(f'<rect class="{c.show(hot, T, .05)}" x="{x}" y="{338 - h}" width="{bw}" height="{h}" rx="6" fill="{BLUE}" opacity="0"/>')
         c.add("</g>")
     x0, x1 = 38, 560
     for s in range(n + 1):
@@ -295,7 +295,7 @@ def algo():
         c.add(f'<path d="M{x:.1f} 372v16" stroke="#aaa99e" stroke-width="3"/>')
     head = c.anim([(0, "transform:translateX(0)"), (t0, "transform:translateX(0)"), (fwd, f"transform:translateX({x1 - x0}px)"),
                    (back, f"transform:translateX({x1 - x0}px)"), (back + 1.8, "transform:translateX(0)"), (T, "transform:translateX(0)")], T)
-    c.add(f'<rect class="{head}" x="{x0 - 5}" y="362" width="10" height="36" rx="5" fill="{ORANGE}"/>')
+    c.add(f'<rect class="{head}" x="{x0 - 5}" y="362" width="10" height="36" rx="5" fill="{BLUE}"/>')
     end()
 
 
@@ -351,7 +351,7 @@ def rattle():
     c.add(f'<rect x="{x}" y="44" width="680" height="412" rx="14" fill="{INK}"/>')
     cmd = "cargo rattle-ready"
     cw = width("M", "0", 25)
-    c.text(x + 32, 98, "$", 25, "M", ORANGE)
+    c.text(x + 32, 98, "$", 25, "M", PERI)
     c.text(x + 32 + 2 * cw, 98, cmd, 25, "M")
     n, a, b = len(cmd), .8, 2.4
     w = n * cw
@@ -359,7 +359,7 @@ def rattle():
                   (b, f"transform:translateX({w:.1f}px)"), (T - .3, f"transform:translateX({w:.1f}px)"), (T - .29, "transform:translateX(0)"), (T, "transform:translateX(0)")], T)
     c.add(f'<g class="{cls}" transform="translate({w:.1f} 0)"><rect x="{x + 32 + 2 * cw:.1f}" y="72" width="{w + 6:.0f}" height="34" fill="{INK}"/>'
           f'<rect x="{x + 34 + 2 * cw:.1f}" y="75" width="13" height="29" fill="{PAPER}"/></g>')
-    out = [(150, "memchr \u00b7 45 files", MUTED, 3.0), (192, "NOT READY  16 blockers in 2 kinds", ORANGE, 3.5),
+    out = [(150, "memchr \u00b7 45 files", MUTED, 3.0), (192, "NOT READY  16 blockers in 2 kinds", PERI, 3.5),
            (250, "R001  `union` is not supported  \u00d72", PAPER, 4.3), (288, "R005  `core::arch` is not supported  \u00d714", PAPER, 4.9),
            (346, "If you moved to plain Rattle:", MUTED, 5.8), (384, "279   proofs for operators", YELLOW, 6.2), (422, "112   unsafe blocks to prove by hand", YELLOW, 6.6)]
     for y, s, col, t in out:
@@ -384,7 +384,7 @@ def small():
         pill(f"btn-code-wide-{side}", "Code", 600, side)
         pill(f"btn-live-wide-{side}", "Live demo", 600, side)
     pill("btn-browser", "Try it in your browser", 600, "right")
-    pill("link-website", "janakkabra.in", 294, "left", ORANGE, INK)
+    pill("link-website", "janakkabra.in", 294, "left", YELLOW, INK)
     pill("link-linkedin", "LinkedIn", 294, "left")
     pill("link-x", "X", 294, "right")
     pill("link-email", "Email", 294, "right")
