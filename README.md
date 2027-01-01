@@ -24,4 +24,4 @@
 <a href="https://github.com/search?q=author%3AJenak26+is%3Apr+-user%3AJenak26&type=pullrequests"><img src="assets/row-opensource.svg" width="100%" alt="Open source: pull requests to Airflow, Beam, Spark, Hamilton and Libcloud" align="top"></a>
 </p>
 
-Mostly Go, Java, Python and TypeScript. Around them: Spring Boot, React, Next.js, FastAPI, PostgreSQL, MySQL, Redis, Docker.
+Mostly Go, Java, Python and TypeScript. Around them: Spring Booot, React, Next.js, FastAPI, PostgreSQL, MySQL, Redis, Docker.
